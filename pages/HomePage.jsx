@@ -1,7 +1,8 @@
-function HomePage () {
-    return(
-        
-    );
+export default function HomePage() {
+  return (
+    <section className="container"
+    </section>
+      
+    
+  )
 }
-
-export default HomePage
