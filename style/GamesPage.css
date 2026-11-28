@@ -1,0 +1,87 @@
+.game-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
+    font-family: 'Instrument Sans', sans-serif;
+}
+
+@media (min-width: 768px) {
+    .game-cards {
+        padding: 2rem;
+    }
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #131B2E;
+    border: 1px solid #464555;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: border-color 120ms ease-out;
+}
+
+.game-card:hover {
+    border-color: #5DE6FF;
+}
+
+.game-card-image {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.game-card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #222A3D, #131B2E);
+    border-bottom: 1px solid #464555;
+    font-family: 'Alatsi', sans-serif;
+    font-size: 40px;
+    color: #5DE6FF;
+}
+
+.game-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+}
+
+.game-card-category {
+    align-self: flex-start;
+    font-family: 'Red Hat Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5DE6FF;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background-color: #222A3D;
+    border: 1px solid #464555;
+}
+
+.game-card-title {
+    font-family: 'Alatsi', sans-serif;
+    font-size: 20px;
+    line-height: 1.25;
+    color: #DAE2FD;
+    margin: 0;
+}
+
+.game-card-price {
+    font-family: 'Red Hat Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: #5DE6FF;
+    margin: 0;
+}
