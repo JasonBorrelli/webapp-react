@@ -3,9 +3,9 @@ import HomePage from "../pages/HomePage"
 import AboutPage from "../pages/AboutPage"
 import GamesPage from "../pages/GamesPage"
 import AppLayout from "../layout/AppLayout"
-import NotFound from "../pages/notFound"
+import NotFound from "../pages/NotFound"
 import SingleGamePage from "../pages/SingleGamePage"
-
+  
 function App() {
   return (
     <BrowserRouter>
