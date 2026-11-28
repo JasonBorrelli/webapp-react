@@ -85,3 +85,48 @@
     color: #5DE6FF;
     margin: 0;
 }
+
+.card-details {
+    align-self: flex-end;
+    font-family: 'Red Hat Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #5DE6FF;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background-color: #312facb9;
+    border: 1px solid #9e9cbe;
+
+}
+
+.games-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 2rem;
+}
+
+.games-header-title {
+    font-family: 'Alatsi', sans-serif;
+    font-size: 50px;
+    line-height: 1.25;
+    color: #DAE2FD;
+    margin: 0;
+    text-align: center;
+}
+
+.games-header-subtitle {
+    font-family: 'Red Hat Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: #5DE6FF;
+    padding: 0.25rem 0.75rem;
+    text-align: center;    
+}
+
+.Loader {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    height: 100vh;
+}
