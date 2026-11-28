@@ -5,6 +5,7 @@ import { gameImages } from "../libs/gameImages.js"
 import "../style/GamesPage.css";
 import { ArrowRight } from "lucide-react";
 import Loader from "../components/ui/loader.jsx";
+import { Link } from "react-router-dom";
 
 
 
@@ -52,9 +53,10 @@ export default function GamesPage() {
                 {game.price === 0 ? "Gratis" : `${game.price.toFixed(2)} €`}
               </p>
               <div className="card-details">
-                <link to=""></link>
-                Dettagli 
-                <ArrowRight size={16} />
+                <Link to={`/games/${game.id}`}>
+                  Dettagli 
+                  <ArrowRight size={16} />
+                </Link>  
               </div>
             </div> 
           </div>

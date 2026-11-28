@@ -1,8 +1,11 @@
-import { useEffect } from "react"
-import { useState } from "react"  
+import { useParams } from "react-router"
 
-export default function singleGamePage() {
-  return (
-    <div>singleGamePage</div>
+export default function SingleGamePage() {
+    const { id } = useParams
+     
+    return (
+        <section>
+            <h1>Game {id}</h1>
+        </section> 
   )
 }

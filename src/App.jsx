@@ -4,6 +4,7 @@ import AboutPage from "../pages/AboutPage"
 import GamesPage from "../pages/GamesPage"
 import AppLayout from "../layout/AppLayout"
 import NotFound from "../pages/notFound"
+import SingleGamePage from "../pages/SingleGamePage"
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<HomePage />}/>
           <Route path="/about" element={<AboutPage />}/>
           <Route path="/games" element={<GamesPage />}/>
+          <Route path="/games/:id" element={<SingleGamePage />}/>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -91,13 +91,12 @@
     font-family: 'Red Hat Mono', monospace;
     font-size: 12px;
     font-weight: 500;
-    color: #5DE6FF;
+    color: #fcfcfc; 
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     background-color: #312facb9;
     border: 1px solid #9e9cbe;
-
-}
+} 
 
 .games-header {
     display: flex;
