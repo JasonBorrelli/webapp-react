@@ -7,7 +7,9 @@ export default function GamesPage() {
 
     useEffect(() => {
       async function fetchGames() {
+        console.log("URL:", `${backendAPI}/games`);
         const response = await fetch(`${backendAPI}/games`);
+        console.log("Status:", response.status);
 
         const data = await response.json();
         console.log(data);
