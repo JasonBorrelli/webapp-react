@@ -13,19 +13,22 @@ export default function SingleGamePage() {
 
   useEffect(() => {
     async function fetchGame() {
-      
+      try {
         setIsLoading(true);
-        await new Promise(resolve => setTimeout(resolve, 2000))
         const response = await fetch(`${backendAPI}games/${id}`);
-    
-        const data = await response.json();
-        setGame(data);
+        if (response.ok) {
+          const data = await response.json();
+          setGame(data);
+        }
+      } catch (error) {
+        console.error("Errore durante il recupero del gioco:", error);
+      } finally {
         setIsLoading(false);
-
+      }
     }
-      
-        fetchGame();
-    }, [id]);
+
+    fetchGame();
+  }, [id]);
 
 
 
