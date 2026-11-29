@@ -4,30 +4,39 @@ import { ArrowLeft, Gamepad2 } from "lucide-react";
 import { backendAPI } from "../libs/var.js";
 import { gameImages } from "../libs/gameImages.js";
 import Loader from "../components/ui/loader.jsx";
+import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import "../style/singleGamePage.css";
+
+
 
 export default function SingleGamePage() {
   const { id } = useParams();
   const [game, setGame] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     async function fetchGame() {
       try {
         setIsLoading(true);
+        setError('');
+        setGame(null);
         const response = await fetch(`${backendAPI}games/${id}`);
-        if (response.ok) {
+        if (!response.ok) {
+            throw new Error(`Errore ${response.status}`)
+        }
           const data = await response.json();
           setGame(data);
+        
+        } catch (error) {
+            setError(error.message)
+        } finally {
+            setIsLoading(false);
+        } 
         }
-      } catch (error) {
-        console.error("Errore durante il recupero del gioco:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    }
+    
 
-    fetchGame();
+         fetchGame();
   }, [id]);
 
 
@@ -35,13 +44,18 @@ export default function SingleGamePage() {
   return (
     <main className="game-detail-container">
         {isLoading && <Loader />}
+
+        
+
       {/* Back Navigation */}
       <div>
         <Link to="/games" className="game-detail-back">
           <ArrowLeft size={18} aria-hidden="true" />
           <span>Torna al catalogo Games</span>
         </Link>
-        {isLoading && <Loader />}
+
+        {error !== "" && <ErrorMessage />}
+
       </div>
 
       {game && (
