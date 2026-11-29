@@ -1,44 +1,93 @@
-import { useState } from "react"
-import { useParams } from "react-router-dom"
-import { backendAPI } from "../libs/var.js"
-import { useEffect } from "react"
-import { gameImages } from "../libs/gameImages.js"
-
+import { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, Gamepad2 } from "lucide-react";
+import { backendAPI } from "../libs/var.js";
+import { gameImages } from "../libs/gameImages.js";
+import Loader from "../components/ui/loader.jsx";
+import "../style/singleGamePage.css";
 
 export default function SingleGamePage() {
-    const { id } = useParams()
+  const { id } = useParams();
+  const [game, setGame] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-    const [game, setGame] = useState(null)
+  useEffect(() => {
+    async function fetchGame() {
+      
+        setIsLoading(true);
+        await new Promise(resolve => setTimeout(resolve, 2000))
+        const response = await fetch(`${backendAPI}games/${id}`);
+    
+        const data = await response.json();
+        setGame(data);
+        setIsLoading(false);
 
-    useEffect(() => {
-        async function fetchGame() {
-            const response = await fetch(`${backendAPI}games/${id}`)
-            const data = await response.json()
-            setGame(data)
-        }    
+    }
+      
+        fetchGame();
+    }, [id]);
 
-        fetchGame()
-    }, [id])
-     
-    return (
-        <section>
-            {game !== null && (
-                <>
-                   
-                    {gameImages[game.id]}
-                    <h1>{game.name} {id}</h1>
-                    <p>
-                        {game.price}
-                    </p>
-                    <p>
-                        {game.category.name}
-                    </p>
-                    <p>
-                        {game.description}
-                    </p>
-                </>
+
+
+  return (
+    <main className="game-detail-container">
+        {isLoading && <Loader />}
+      {/* Back Navigation */}
+      <div>
+        <Link to="/games" className="game-detail-back">
+          <ArrowLeft size={18} aria-hidden="true" />
+          <span>Torna al catalogo Games</span>
+        </Link>
+        {isLoading && <Loader />}
+      </div>
+
+      {game && (
+        <section className="game-detail-card">
+          {/* Cover Image */}
+          <div className="game-detail-image-wrapper">
+            {gameImages[game.id] ? (
+              <img
+                src={gameImages[game.id]}
+                alt={`Copertina di ${game.name}`}
+                className="game-detail-image"
+              />
+            ) : (
+              <div className="game-detail-image-placeholder">
+                <Gamepad2 size={48} aria-hidden="true" />
+              </div>
             )}
-            
-        </section> 
-    )
+          </div>
+
+          {/* Details Body */}
+          <div className="game-detail-body">
+            {game.category?.name && (
+              <div className="game-detail-chip">
+                <Gamepad2 size={15} aria-hidden="true" />
+                <span>{game.category.name}</span>
+              </div>
+            )}
+
+            <h1 className="game-detail-title">{game.name}</h1>
+
+            {game.description && (
+              <p className="game-detail-description">{game.description}</p>
+            )}
+
+            {/* Price Block */}
+            <div className="game-detail-price-box">
+              <div className="game-detail-price-info">
+                <span className="game-detail-price-label">Prezzo</span>
+                <span className="game-detail-price-value">
+                  {game.price === 0
+                    ? "Gratis"
+                    : `${typeof game.price === "number" ? game.price.toFixed(2) : game.price} €`}
+                </span>
+              </div>
+              <span className="game-detail-availability">Disponibile</span>
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+  );
 }
