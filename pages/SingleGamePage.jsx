@@ -50,7 +50,7 @@ export default function SingleGamePage() {
       {/* Back Navigation */}
       <div>
         <Link to="/games" className="game-detail-back">
-          <ArrowLeft size={18} aria-hidden="true" />
+          <ArrowLeft size={18}/>
           <span>Torna al catalogo Games</span>
         </Link>
 
