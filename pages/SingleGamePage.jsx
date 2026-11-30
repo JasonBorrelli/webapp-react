@@ -13,23 +13,28 @@ export default function SingleGamePage() {
   const { id } = useParams();
   const [game, setGame] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function fetchGame() {
       try {
         setIsLoading(true);
-        setError('');
+        setError(null);
         setGame(null);
         const response = await fetch(`${backendAPI}games/${id}`);
         if (!response.ok) {
-            throw new Error(`Errore ${response.status}`)
+            const err = new Error(`Errore ${response.status}`);
+            err.status = response.status;
+            throw err;
         }
           const data = await response.json();
           setGame(data);
         
-        } catch (error) {
-            setError(error.message)
+        } catch (err) {
+            setError({
+              status: err.status ?? null,
+              message: err.status === 404 ? "" : (err.message || "Impossibile caricare il gioco."),
+            });
         } finally {
             setIsLoading(false);
         } 
@@ -53,10 +58,9 @@ export default function SingleGamePage() {
           <ArrowLeft size={18}/>
           <span>Torna al catalogo Games</span>
         </Link>
-
-        {error !== "" && <ErrorMessage />}
-
       </div>
+
+      {error && <ErrorMessage status={error.status} message={error.message} />}
 
       {game && (
         <section className="game-detail-card">
