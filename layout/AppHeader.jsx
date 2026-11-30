@@ -53,7 +53,7 @@ export default function AppHeader() {
         {/* Action Button */}
         <div className="gamepulse-action">
           <Link
-            to="/games#add"
+            to="/games/new"
             className="gamepulse-add-btn"
             data-component-id="button-with-icon"
             data-component-type="button"

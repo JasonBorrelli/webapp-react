@@ -15,13 +15,16 @@ function formatPrice(price) {
 
 export default function GamesPage() { 
   const [games, setGames] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
     useEffect(() => {
       async function fetchGames() {
         try {
           setIsLoading(true);
+
+          // await new Promise(resolve => setTimeout(resolve, 2000));
+
           setError(null);
 
           const response = await fetch(`${backendAPI}games`);

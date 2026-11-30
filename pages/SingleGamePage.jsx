@@ -19,6 +19,9 @@ export default function SingleGamePage() {
     async function fetchGame() {
       try {
         setIsLoading(true);
+
+        // await new Promise(resolve => setTimeout(resolve, 2000));
+
         setError(null);
         setGame(null);
         const response = await fetch(`${backendAPI}games/${id}`);
