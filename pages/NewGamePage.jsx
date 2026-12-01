@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Plus } from "lucide-react";
 import { backendAPI } from "../libs/var.js";
 import "../style/NewGamePage.css";
+import { useEffect } from "react";
 
 export default function NewGamePage() {
   const navigate = useNavigate();
@@ -13,6 +14,18 @@ export default function NewGamePage() {
     price: "",
     categoryId: 0,
   });
+
+  const [categories, setCategories] = useState([])
+
+  useEffect(() => {
+    async function fetchCategories() {
+      const response = await fetch(`${backendAPI}categories`);
+      const data = await response.json();
+      setCategories(data);
+    }
+
+    fetchCategories()
+  }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -117,18 +130,20 @@ export default function NewGamePage() {
                 onChange={(e) =>
                   setFields((actual) => ({
                     ...actual,
-                    categoryId: parseInt(e.target.value, 10),
+                    categoryId: Number(e.target.value),
                   }))
                 }
               >
                 <option value={0} disabled>
                   Seleziona genere
                 </option>
-                <option value={1}>Action RPG</option>
-                <option value={2}>Indie</option>
-                <option value={3}>Avventura</option>
-                <option value={4}>Roguelike</option>
-                <option value={5}>Strategia</option>
+                {categories.map(cat => (
+                  <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                  </option>
+                ))}
+                
+                
               </select>
             </div>
           </div>
