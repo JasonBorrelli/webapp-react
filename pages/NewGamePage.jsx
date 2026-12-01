@@ -34,23 +34,19 @@ export default function NewGamePage() {
     setIsSubmitting(true);
 
     try {
-      const payload = {
-        name: fields.name.trim(),
-        description: fields.description.trim(),
-        price: parseFloat(fields.price) || 0,
-        categoryId: parseInt(fields.categoryId, 10) || 1,
-      };
-
+      
       const response = await fetch(`${backendAPI}games`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(fields)
       });
 
+      const data = await response.json();
+      
       if (response.ok) {
-        navigate("/games");
+        navigate(`/games/${data.id}`);
       }
     } catch (error) {
       console.error("Errore salvataggio gioco:", error);
