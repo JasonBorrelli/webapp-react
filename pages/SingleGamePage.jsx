@@ -112,6 +112,7 @@ export default function SingleGamePage() {
             </div>
             <div>
               <DeleteGame className="gamepulse-delete-btn" id={id}/>
+              
             </div>
             
           </div>

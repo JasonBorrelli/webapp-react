@@ -1,6 +1,7 @@
 import { Trash } from "lucide-react";
 import { backendAPI } from "../../libs/var.js";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 
 export default function DeleteGame({ id }) {  
@@ -20,10 +21,11 @@ export default function DeleteGame({ id }) {
  if (!response.ok) {
       return {
         success: false,
-        message: 'Errore durante l\'eliminazione',
+        message: "Errore durante l'eliminazione",
       };
     }
       navigate ('/games')
+      toast.success('Gioco eliminato con successo')
 
     }
 
