@@ -6,6 +6,7 @@ import { gameImages } from "../libs/gameImages.js";
 import Loader from "../components/ui/loader.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import "../style/singleGamePage.css";
+import DeleteGame from "../components/feature/DeleteGame.jsx";
 
 
 
@@ -109,6 +110,10 @@ export default function SingleGamePage() {
               </div>
               <span className="game-detail-availability">Disponibile</span>
             </div>
+            <div>
+              <DeleteGame className="gamepulse-delete-btn" id={id}/>
+            </div>
+            
           </div>
         </section>
       )}

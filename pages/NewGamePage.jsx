@@ -5,6 +5,7 @@ import { backendAPI } from "../libs/var.js";
 import "../style/NewGamePage.css";
 import { useEffect } from "react";
 
+
 export default function NewGamePage() {
   const navigate = useNavigate();
 
@@ -44,7 +45,7 @@ export default function NewGamePage() {
       });
 
       const data = await response.json();
-      
+
       if (response.ok) {
         navigate(`/games/${data.id}`);
       }

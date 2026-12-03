@@ -178,3 +178,19 @@
   background-color: #222A3D;
   border: 1px solid #464555;
 }
+.gamepulse-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background-color: #5DE6FF;
+  color: #00363E;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
