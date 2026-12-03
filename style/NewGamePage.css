@@ -31,6 +31,7 @@
   text-decoration: none;
   transition: color 120ms ease-out;
   align-self: flex-start;
+  margin-bottom: 30px;
 }
 
 .new-game-back:hover {

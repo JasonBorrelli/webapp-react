@@ -1,0 +1,191 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { backendAPI } from "../../libs/var.js";
+import "../../style/GameForm.css"
+import { useEffect } from "react";
+
+
+export default function GameForm({updateId}) {
+    const navigate = useNavigate();
+
+  const [fields, setFields] = useState({
+    name: "",
+    description: "",
+    price: "",
+    categoryId: 0,
+  });
+
+  const [categories, setCategories] = useState([])
+
+  useEffect(() => {
+    async function fetchData() {
+      const response = await fetch(`${backendAPI}categories`);
+      const data = await response.json();
+      setCategories(data);
+
+      if (updateId) {
+        const response = await fetch(`${backendAPI}games/${updateId}`)
+        const data = await response.json()
+
+        setFields({
+        name: data.name,
+        description: data.description,
+        price: data.price,
+        categoryId: data.category.id
+
+      })
+      } else {
+        setFields(actual => ({ ...actual, categoryId: data[0.].id}) )
+      }
+      
+    }
+
+    fetchData()
+  }, [updateId]);
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+  const callURL = updateId 
+  ? `${backendAPI}games/${updateId}` 
+  : `${backendAPI}games` ; 
+
+  const method = updateId ? "PATCH" : "POST";
+
+    try {
+      
+      const response = await fetch(callURL, {
+       method,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(fields)
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        navigate(`/games/${data.id}`);
+      }
+    } catch (error) {
+      console.error("Errore salvataggio gioco:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+  return (
+     
+      <section className="new-game-card">
+
+        <form onSubmit={handleSubmit} className="new-game-form">
+          {/* Title */}
+          <div className="Form-field">
+            <label htmlFor="title" className="form-label">
+              Titolo del Gioco
+            </label>
+            <input
+              id="title"
+              type="text"
+              required
+              placeholder="Es. Hollow Knight: Silksong"
+              className="form-control"
+              value={fields.name}
+              onChange={(e) =>
+                setFields((actual) => ({ ...actual, name: e.target.value }))
+              }
+            />
+          </div>
+
+          <div className="form-grid">
+            {/* Price */}
+            <div className="Form-field">
+              <label htmlFor="price" className="form-label">
+                Prezzo
+              </label>
+              <input
+                id="price"
+                type="number"
+                step="0.01"
+                min="0"
+                required
+                placeholder="29.99"
+                className="form-control"
+                value={fields.price}
+                onChange={(e) =>
+                  setFields((actual) => ({ ...actual, price: e.target.value }))
+                }
+              />
+            </div>
+
+            {/* Category */}
+            <div className="Form-field">
+              <label htmlFor="category" className="form-label">
+                Genere
+              </label>
+              <select
+                id="category"
+                className="form-control form-select"
+                value={fields.categoryId}
+                onChange={(e) =>
+                  setFields((actual) => ({
+                    ...actual,
+                    categoryId: Number(e.target.value),
+                  }))
+                }
+              >
+                <option value={0} disabled>
+                  Seleziona genere
+                </option>
+                {categories.map(cat => (
+                  <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                  </option>
+                ))}
+                
+                
+              </select>
+            </div>
+          </div>
+
+          {/* Description */}
+          <div className="Form-field">
+            <label htmlFor="description" className="form-label">
+              Descrizione del Gioco
+            </label>
+            <textarea
+              id="description"
+              rows={6}
+              required
+              placeholder="Scrivi una breve descrizione del videogioco..."
+              className="form-control"
+              value={fields.description}
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  description: e.target.value,
+                }))
+              }
+            />
+          </div>
+
+          {/* Form Actions */}
+          <div className="form-actions">
+            <Link to="/games" className="btn-secondary">
+              Annulla
+            </Link>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-primary"
+            >
+              
+              <span>{isSubmitting ? "Salvataggio..." : "Salva nel catalogo"}</span>
+            </button>
+          </div>
+        </form>
+      </section>
+  )
+}

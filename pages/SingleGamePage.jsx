@@ -7,6 +7,10 @@ import Loader from "../components/ui/loader.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import "../style/singleGamePage.css";
 import DeleteGame from "../components/feature/DeleteGame.jsx";
+import { Pen } from "lucide-react";
+
+
+
 
 
 
@@ -110,9 +114,9 @@ export default function SingleGamePage() {
               </div>
               <span className="game-detail-availability">Disponibile</span>
             </div>
-            <div>
+            <div className="game-detail-buttons">
+              <Link className="gamepulse-update-btn" to={`/update-game/${id}`} > Modifica Gioco <Pen size={18} /> </Link>
               <DeleteGame className="gamepulse-delete-btn" id={id}/>
-              
             </div>
             
           </div>
