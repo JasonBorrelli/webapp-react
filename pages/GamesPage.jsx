@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 import { useState } from "react";
 import { backendAPI } from "../libs/var.js"
-import { gameImages } from "../libs/gameImages.js"
 import "../style/GamesPage.css";
 import { ArrowRight } from "lucide-react";
 import Loader from "../components/ui/loader.jsx";
@@ -63,13 +62,6 @@ export default function GamesPage() {
         <div className="game-cards container">
           {games.map(game => (
             <div key={game.id} className="game-card">
-              {gameImages[game.id] && (
-                <img
-                  className="game-card-image"
-                  src={gameImages[game.id]}
-                  alt={`Copertina di ${game.name}`}
-                />
-              )}
               <div className="game-card-content">
                 {game.category?.name && (
                   <span className="game-card-category">{game.category.name}</span>

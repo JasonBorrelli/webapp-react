@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Gamepad2 } from "lucide-react";
 import { backendAPI } from "../libs/var.js";
-import { gameImages } from "../libs/gameImages.js";
 import Loader from "../components/ui/loader.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import "../style/singleGamePage.css";
@@ -74,17 +73,9 @@ export default function SingleGamePage() {
         <section className="game-detail-card">
           {/* Cover Image */}
           <div className="game-detail-image-wrapper">
-            {gameImages[game.id] ? (
-              <img
-                src={gameImages[game.id]}
-                alt={`Copertina di ${game.name}`}
-                className="game-detail-image"
-              />
-            ) : (
-              <div className="game-detail-image-placeholder">
-                <Gamepad2 size={48} aria-hidden="true" />
-              </div>
-            )}
+            <div className="game-detail-image-placeholder">
+              <Gamepad2 size={48} aria-hidden="true" />
+            </div>
           </div>
 
           {/* Details Body */}
