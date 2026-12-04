@@ -13,6 +13,7 @@ export default function GameForm({updateId}) {
     description: "",
     price: "",
     categoryId: 0,
+    image: null,
   });
 
   const [categories, setCategories] = useState([])
@@ -145,7 +146,6 @@ export default function GameForm({updateId}) {
                   </option>
                 ))}
                 
-                
               </select>
             </div>
           </div>
@@ -170,6 +170,34 @@ export default function GameForm({updateId}) {
               }
             />
           </div>
+
+          {/* Image */}
+          <div className="Form-field">
+            <label htmlFor="image" className="form-label">
+              Imagine del gioco
+            </label>
+            <input type= "file"
+              id="image"
+              rows={6}
+              required
+              placeholder="inserici un file image"
+              className="form-control"
+              accept="image/*"
+              onChange={(e) =>
+                setFields((actual) => ({
+                  ...actual,
+                  image: e.target.files[0],
+                }))
+              }
+            />
+
+
+
+
+
+
+          </div>
+
 
           {/* Form Actions */}
           <div className="form-actions">
