@@ -56,14 +56,20 @@ export default function GameForm({updateId}) {
 
   const method = updateId ? "PATCH" : "POST";
 
+  const formaData = new FormData();
+
+  for (const key in fields) {
+    if (fields[key] !== null) {
+      formaData.append(key, fields[key])
+    }
+  }
+
+
     try {
       
       const response = await fetch(callURL, {
        method,
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(fields)
+        body: formaData
       });
 
       const data = await response.json();
@@ -179,7 +185,7 @@ export default function GameForm({updateId}) {
             <input type= "file"
               id="image"
               rows={6}
-              required
+              required= {!updateId}
               placeholder="inserici un file image"
               className="form-control"
               accept="image/*"
