@@ -108,7 +108,7 @@ export default function SingleGamePage() {
                     : `${typeof game.price === "number" ? game.price.toFixed(2) : game.price} €`}
                 </span>
               </div>
-              <span className="game-detail-availability">Disponibile</span>
+              
             </div>
             <div className="game-detail-buttons">
               <Link className="gamepulse-update-btn" to={`/update-game/${id}`} > Modifica Gioco <Pen size={18} /> </Link>
