@@ -62,6 +62,7 @@ export default function GamesPage() {
         <div className="game-cards container">
           {games.map(game => (
             <div key={game.id} className="game-card">
+            
               <div className="game-card-content">
                 {game.category?.name && (
                   <span className="game-card-category">{game.category.name}</span>
