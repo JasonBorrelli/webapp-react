@@ -23,7 +23,7 @@ export default function GamesPage() {
       async function fetchGames() {
         try {
           setIsLoading(true);
-
+          
           // await new Promise(resolve => setTimeout(resolve, 2000));
 
           setError(null);
