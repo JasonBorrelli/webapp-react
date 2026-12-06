@@ -75,11 +75,11 @@ export default function SingleGamePage() {
           
             <div className="game-detail-image-wrapper">
               <div className="game-detail-image">
-                <img
-                  className="game-detail-image-main"
-                  src={backendAPI + game.image}
-                  alt={game.name}
-                />
+                  <img
+                    className="game-detail-image-main"
+                    src={backendAPI + game.image}
+                    alt={game.name}
+                  />
               </div>
             </div>
 
