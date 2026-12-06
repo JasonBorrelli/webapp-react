@@ -7,6 +7,8 @@ import Loader from "../components/ui/loader.jsx";
 import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import { Link } from "react-router-dom";
 
+import placeholder from "../src/assets/img-placeholder.jpg"
+
 function formatPrice(price) {
   if (price === 0) return "Gratis";
   return typeof price === "number" ? `${price.toFixed(2)} €` : `${price}`;
@@ -61,23 +63,27 @@ export default function GamesPage() {
       {!isLoading && !error && (
         <div className="game-cards container">
           {games.map(game => (
-            <div key={game.id} className="game-card">
-            
+           <div key={game.id} className="game-card">
+              <img className="game-card-image" src={game.image ? backendAPI + game.image : placeholder} 
+                  alt={game.name} 
+              />
+
               <div className="game-card-content">
-                {game.category?.name && (
-                  <span className="game-card-category">{game.category.name}</span>
-                )}
                 <h2 className="game-card-title">{game.name}</h2>
-                <p className="game-card-price">
-                  {formatPrice(game.price)}
-                </p>
-                <div className="card-details">
-                  <Link to={`/games/${game.id}`}>
-                    Dettagli 
+                <p className="game-card-price">{formatPrice(game.price)}</p>
+
+                <div className="game-card-footer">
+                  {game.category?.name ? (
+                    <span className="game-card-category">{game.category.name}</span>
+                  ) : (
+                    <span />
+                  )}
+                  <Link to={`/games/${game.id}`} className="card-details">
+                    Dettagli
                     <ArrowRight size={16} />
-                  </Link>  
+                  </Link>
                 </div>
-              </div> 
+              </div>
             </div>
           ))}
         </div>

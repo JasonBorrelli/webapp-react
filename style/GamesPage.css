@@ -54,12 +54,13 @@
 .game-card-content {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    flex: 1;
+    gap: 0.5rem;
     padding: 1.5rem;
+    text-align: center;
 }
 
 .game-card-category {
-    align-self: flex-start;
     font-family: 'Red Hat Mono', monospace;
     font-size: 12px;
     font-weight: 500;
@@ -76,6 +77,7 @@
     line-height: 1.25;
     color: #DAE2FD;
     margin: 0;
+    text-align: center;
 }
 
 .game-card-price {
@@ -86,17 +88,34 @@
     margin: 0;
 }
 
+.game-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;   /* spinge il footer in fondo alla card */
+    padding-top: 1rem;
+    }
+
 .card-details {
-    align-self: flex-end;
-    font-family: 'Red Hat Mono', monospace;
-    font-size: 12px;
-    font-weight: 500;
-    color: #fcfcfc; 
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    background-color: #312facb9;
-    border: 1px solid #9e9cbe;
-} 
+    display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'Red Hat Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fcfcfc;
+  text-decoration: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: #312facb9;
+  border: 1px solid #9e9cbe;
+}
+
+.card-details:focus-visible {
+  outline: 2px solid #5DE6FF;
+  outline-offset: 2px;
+}
 
 .games-header {
     display: flex;

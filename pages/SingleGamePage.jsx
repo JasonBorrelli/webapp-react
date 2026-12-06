@@ -7,6 +7,7 @@ import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import "../style/singleGamePage.css";
 import DeleteGame from "../components/feature/DeleteGame.jsx";
 import { Pen } from "lucide-react";
+import placeholder from "../src/assets/img-placeholder.jpg"
 
 
 
@@ -77,7 +78,7 @@ export default function SingleGamePage() {
               <div className="game-detail-image">
                   <img
                     className="game-detail-image-main"
-                    src={backendAPI + game.image}
+                   src={game.image ? backendAPI + game.image : placeholder}
                     alt={game.name}
                   />
               </div>
@@ -85,14 +86,17 @@ export default function SingleGamePage() {
 
           {/* Details Body */}
           <div className="game-detail-body">
-            {game.category?.name && (
-              <div className="game-detail-chip">
-                <Gamepad2 size={15} aria-hidden="true" />
-                <span>{game.category.name}</span>
-              </div>
-            )}
 
-            <h1 className="game-detail-title">{game.name}</h1>
+            <div className="game-detail-header">
+              <h1 className="game-detail-title">{game.name}</h1>
+
+              {game.category?.name && (
+                <div className="game-detail-chip">
+                  <Gamepad2 size={15} aria-hidden="true" />
+                  <span>{game.category.name}</span>
+                </div>
+              )}
+            </div>
 
             {game.description && (
               <p className="game-detail-description">{game.description}</p>
@@ -100,16 +104,15 @@ export default function SingleGamePage() {
 
             {/* Price Block */}
             <div className="game-detail-price-box">
-              <div className="game-detail-price-info">
-                <span className="game-detail-price-label">Prezzo</span>
-                <span className="game-detail-price-value">
-                  {game.price === 0
-                    ? "Gratis"
-                    : `${typeof game.price === "number" ? game.price.toFixed(2) : game.price} €`}
-                </span>
+                <div className="game-detail-price-info">
+                  <span className="game-detail-price-label">Prezzo</span>
+                  <span className="game-detail-price-value">
+                    {game.price === 0
+                      ? "Gratis"
+                      : `${typeof game.price === "number" ? game.price.toFixed(2) : game.price} €`}
+                  </span>
+                </div>   
               </div>
-              
-            </div>
             <div className="game-detail-buttons">
               <Link className="gamepulse-update-btn" to={`/update-game/${id}`} > Modifica Gioco <Pen size={18} /> </Link>
               <DeleteGame className="gamepulse-delete-btn" id={id}/>

@@ -98,6 +98,14 @@
   }
 }
 
+/* Title + Category row */
+.game-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 /* Category Chip */
 .game-detail-chip {
   display: inline-flex;
@@ -111,7 +119,7 @@
   font-family: 'Instrument Sans', sans-serif;
   font-size: 12px;
   font-weight: 500;
-  align-self: flex-start;
+  flex-shrink: 0;
 }
 
 /* Title */
@@ -121,6 +129,8 @@
   color: #DAE2FD;
   margin: 0;
   line-height: 1.2;
+  flex: 1;
+  min-width: 0;
 }
 
 @media (min-width: 768px) {

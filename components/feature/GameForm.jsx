@@ -17,6 +17,7 @@ export default function GameForm({updateId}) {
   });
 
   const [categories, setCategories] = useState([])
+  const [actualImage, setActualImage] = useState(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -33,10 +34,11 @@ export default function GameForm({updateId}) {
         description: data.description,
         price: data.price,
         categoryId: data.category.id
+        })
 
-      })
+   setActualImage(data.image)     
       } else {
-        setFields(actual => ({ ...actual, categoryId: data[0.].id}) )
+        setFields(actual => ({ ...actual, categoryId: data[0].id}) )
       }
       
     }
@@ -178,32 +180,36 @@ export default function GameForm({updateId}) {
           </div>
 
           {/* Image */}
-          <div className="Form-field">
-            <label htmlFor="image" className="form-label">
-              Imagine del gioco
-            </label>
-            <input type= "file"
-              id="image"
-              rows={6}
-              required= {!updateId}
-              placeholder="inserici un file image"
-              className="form-control"
-              accept="image/*"
-              onChange={(e) =>
-                setFields((actual) => ({
-                  ...actual,
-                  image: e.target.files[0],
-                }))
-              }
-            />
+            <div className="form-image-container">
+              <label htmlFor="image" className="form-label">
+                Immagine del gioco
+              </label>
 
-
-
-
-
-
-          </div>
-
+              <div className="form-image-field">
+                {actualImage && (
+                  <img
+                    className="game-image-preview"
+                    src={actualImage.startsWith("blob:") ? actualImage : backendAPI + actualImage}
+                    alt={fields.name}
+                  />
+                )}
+                <input
+                  type="file"
+                  id="image"
+                  required={!updateId}
+                  className="form-control"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+                    setFields((actual) => ({
+                      ...actual,
+                      image: file,
+                    }));
+                    if (file) setActualImage(URL.createObjectURL(file));
+                  }}
+                />
+              </div>
+            </div>
 
           {/* Form Actions */}
           <div className="form-actions">
