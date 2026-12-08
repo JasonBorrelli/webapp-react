@@ -7,6 +7,7 @@ import NotFound from "../pages/NotFound"
 import SingleGamePage from "../pages/SingleGamePage"
 import NewGamePage from "../pages/NewGamePage"
 import UpdatePage from "../pages/UpdatePage"
+import LoginPage from "../pages/LoginPage"
   
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/games/:id" element={<SingleGamePage />}/>
           <Route path="/games/new" element={<NewGamePage />}/>
           <Route path="/update-game/:id" element={<UpdatePage />}/>
+          <Route path="/login" element={<LoginPage />}/>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
