@@ -34,7 +34,7 @@ const {isAuthenticated, logout} = useAuth0()
           </div>
           <div className="gamepulse-brand-text">
             <span className="gamepulse-brand-title">GamePulse</span>
-            <span className="gamepulse-brand-subtitle">Catalogo</span>
+          
           </div>
         </Link>
 
@@ -58,7 +58,7 @@ const {isAuthenticated, logout} = useAuth0()
         <div>
           {isAuthenticated && (
           <li>
-              <button className="login-btn-primary" onClick={logout}> Logout </button>
+        <button className="login-btn-primary" onClick={logout}> Logout </button>
           </li>
           )}
         </div>
