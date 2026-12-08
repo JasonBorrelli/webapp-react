@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 
 import placeholder from "../src/assets/img-placeholder.jpg"
 import { Plus } from "lucide-react";
+import { useAuth0 } from "@auth0/auth0-react";
 
 function formatPrice(price) {
   if (price === 0) return "Gratis";
@@ -16,6 +17,9 @@ function formatPrice(price) {
 }
 
 export default function GamesPage() { 
+
+  const {isAuthenticated} = useAuth0()
+
   const [games, setGames] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -57,6 +61,7 @@ export default function GamesPage() {
         <h1 className="games-header-title">Games</h1>
         <span className="games-header-subtitle">Esplora la nostra collezione di giochi</span>
         {/* Action Button */}
+        {isAuthenticated && (
         <div className="gamepulse-action">
           <Link
             to="/games/new"
@@ -68,7 +73,7 @@ export default function GamesPage() {
             <Plus size={18} aria-hidden="true" />
             <span>Aggiungi gioco</span>
           </Link>
-        </div>
+        </div>)}
       </div>
      {isLoading && <Loader />}
       {!isLoading && error && (

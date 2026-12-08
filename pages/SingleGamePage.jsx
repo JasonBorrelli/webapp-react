@@ -8,6 +8,7 @@ import "../style/singleGamePage.css";
 import DeleteGame from "../components/feature/DeleteGame.jsx";
 import { Pen } from "lucide-react";
 import placeholder from "../src/assets/img-placeholder.jpg"
+import { useAuth0 } from "@auth0/auth0-react";
 
 
 
@@ -19,6 +20,7 @@ export default function SingleGamePage() {
   const [game, setGame] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const {isAuthenticated} = useAuth0()
 
   useEffect(() => {
     async function fetchGame() {
@@ -113,11 +115,12 @@ export default function SingleGamePage() {
                   </span>
                 </div>   
               </div>
+            { isAuthenticated && (
             <div className="game-detail-buttons">
               <Link className="gamepulse-update-btn" to={`/update-game/${id}`} > Modifica Gioco <Pen size={18} /> </Link>
               <DeleteGame className="gamepulse-delete-btn" id={id}/>
             </div>
-            
+            )} 
           </div>
         </section>
       )}

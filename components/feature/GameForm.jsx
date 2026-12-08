@@ -3,10 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { backendAPI } from "../../libs/var.js";
 import "../../style/GameForm.css"
 import { useEffect } from "react";
+import { useAuth0 } from "@auth0/auth0-react";
 
 
 export default function GameForm({updateId}) {
     const navigate = useNavigate();
+    const {isLoading, isAuthenticated} = useAuth0()
 
   const [fields, setFields] = useState({
     name: "",
@@ -85,6 +87,11 @@ export default function GameForm({updateId}) {
       setIsSubmitting(false);
     }
   };
+
+  if (!isLoading && !isAuthenticated) {
+    navigate('/*')
+  } 
+
   return (
      
       <section className="new-game-card">

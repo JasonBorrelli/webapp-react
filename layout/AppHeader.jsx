@@ -21,7 +21,8 @@ const navLinks = [
 
 export default function AppHeader() {
 
-const {logout} = useAuth0()
+const {isAuthenticated, logout} = useAuth0()
+
 
   return (
     <header className="gamepulse-header">
@@ -54,9 +55,13 @@ const {logout} = useAuth0()
             ))}
           </ul>
         </nav>
-         <li>
-            <button className="login-btn-primary" onClick={logout}> Logout </button>
-        </li>
+        <div>
+          {isAuthenticated && (
+          <li>
+              <button className="login-btn-primary" onClick={logout}> Logout </button>
+          </li>
+          )}
+        </div>
       </div>
     </header>
   );
