@@ -1,6 +1,7 @@
 
-export default function Alert({ type = 'success', Children}) {
+export default function Alert({ type = 'success', children}) {
   return (
-    <p className={`alert alert-${type}`}> {Children} </p>
+    <p className={`alert alert-${type}`}> {children} </p>
   )
 }
+ 

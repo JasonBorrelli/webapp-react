@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <div className="login-container">
       <section className="login-card">
-        <div className="login-icon-wrapper"> <UserRoundShield /> </div>
+        <div className="login-icon-wrapper"> <UserRoundShield size={36} /> </div>
 
         <div className="login-header">
           <h1 className="login-title">Accedi come admin</h1>

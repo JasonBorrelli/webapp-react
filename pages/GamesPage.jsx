@@ -8,6 +8,7 @@ import ErrorMessage from "../components/ui/ErrorMessage.jsx";
 import { Link } from "react-router-dom";
 
 import placeholder from "../src/assets/img-placeholder.jpg"
+import { Plus } from "lucide-react";
 
 function formatPrice(price) {
   if (price === 0) return "Gratis";
@@ -55,13 +56,29 @@ export default function GamesPage() {
       <div className="games-header">
         <h1 className="games-header-title">Games</h1>
         <span className="games-header-subtitle">Esplora la nostra collezione di giochi</span>
+        {/* Action Button */}
+        <div className="gamepulse-action">
+          <Link
+            to="/games/new"
+            className="gamepulse-add-btn"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+          >
+            <Plus size={18} aria-hidden="true" />
+            <span>Aggiungi gioco</span>
+          </Link>
+        </div>
       </div>
      {isLoading && <Loader />}
       {!isLoading && error && (
         <ErrorMessage status={error.status} message={error.message} />
       )}
+      
       {!isLoading && !error && (
+        
         <div className="game-cards container">
+          
           {games.map(game => (
            <div key={game.id} className="game-card">
               <img className="game-card-image" src={game.image ? backendAPI + game.image : placeholder} 

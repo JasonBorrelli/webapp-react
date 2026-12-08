@@ -1,6 +1,8 @@
 import { Link, NavLink } from "react-router-dom";
-import { Gamepad2, Plus } from "lucide-react";
+import { Gamepad2 } from "lucide-react";
 import "../style/AppHeader.css";
+import "../style/log.css";
+import { useAuth0 } from "@auth0/auth0-react";
 
 const navLinks = [
   {
@@ -18,6 +20,9 @@ const navLinks = [
 ];
 
 export default function AppHeader() {
+
+const {logout} = useAuth0()
+
   return (
     <header className="gamepulse-header">
       <div className="gamepulse-header-container">
@@ -49,20 +54,9 @@ export default function AppHeader() {
             ))}
           </ul>
         </nav>
-
-        {/* Action Button */}
-        <div className="gamepulse-action">
-          <Link
-            to="/games/new"
-            className="gamepulse-add-btn"
-            data-component-id="button-with-icon"
-            data-component-type="button"
-            data-component-variant="with-icon"
-          >
-            <Plus size={18} aria-hidden="true" />
-            <span>Aggiungi gioco</span>
-          </Link>
-        </div>
+         <li>
+            <button className="login-btn-primary" onClick={logout}> Logout </button>
+        </li>
       </div>
     </header>
   );

@@ -8,6 +8,7 @@ import SingleGamePage from "../pages/SingleGamePage"
 import NewGamePage from "../pages/NewGamePage"
 import UpdatePage from "../pages/UpdatePage"
 import LoginPage from "../pages/LoginPage"
+
   
 function App() {
   return (

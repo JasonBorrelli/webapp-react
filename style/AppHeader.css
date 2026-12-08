@@ -6,6 +6,7 @@
   border-bottom: 1px solid #464555;
   font-family: 'Instrument Sans', sans-serif;
   box-sizing: border-box;
+  list-style: none
 }
 
 .gamepulse-header-container {
@@ -110,39 +111,7 @@
   color: #5DE6FF;
 }
 
-.gamepulse-action {
-  display: none;
-  align-items: center;
-}
 
-@media (min-width: 640px) {
-  .gamepulse-action {
-    display: flex;
-  }
-}
-
-.gamepulse-add-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  background-color: #5DE6FF;
-  color: #00363E;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: background-color 120ms ease-out, color 120ms ease-out;
-}
-
-.gamepulse-add-btn:hover {
-  background-color: #00CBE6;
-  color: #00515D;
-}
 
 .gamepulse-create{
   font-family: 'Red Hat Mono', monospace;
