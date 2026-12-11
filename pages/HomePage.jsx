@@ -25,6 +25,5 @@ const { isAuthenticated } = useAuth0()
       </section>  
     </div>
       
-    
   )
 }
