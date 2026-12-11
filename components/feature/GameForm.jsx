@@ -4,11 +4,12 @@ import { backendAPI } from "../../libs/var.js";
 import "../../style/GameForm.css"
 import { useEffect } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
+import { toast } from "react-toastify";
 
 
 export default function GameForm({updateId}) {
     const navigate = useNavigate();
-    const {isLoading, isAuthenticated} = useAuth0()
+    const {isLoading, isAuthenticated, getAccessTokenSilently} = useAuth0()
 
   const [fields, setFields] = useState({
     name: "",
@@ -23,29 +24,54 @@ export default function GameForm({updateId}) {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await fetch(`${backendAPI}categories`);
-      const data = await response.json();
-      setCategories(data);
+      try {
+        const categoriesResponse = await fetch(`${backendAPI}categories`);
 
-      if (updateId) {
-        const response = await fetch(`${backendAPI}games/${updateId}`)
-        const data = await response.json()
+        if (!categoriesResponse.ok) {
+          if (categoriesResponse.status === 404) {
+            throw new Error("Categorie non trovate");
+          } else if (categoriesResponse.status === 401) {
+            throw new Error("Richiesta non autorizzata");
+          } else {
+            throw new Error("Impossibile caricare le categorie, riprova più tardi");
+          }
+        }
 
-        setFields({
-        name: data.name,
-        description: data.description,
-        price: data.price,
-        categoryId: data.category.id
-        })
+        const categoriesData = await categoriesResponse.json();
+        setCategories(categoriesData);
 
-   setActualImage(data.image)     
-      } else {
-        setFields(actual => ({ ...actual, categoryId: data[0].id}) )
+        if (updateId) {
+          const gameResponse = await fetch(`${backendAPI}games/${updateId}`);
+
+          if (!gameResponse.ok) {
+            if (gameResponse.status === 404) {
+              throw new Error("Gioco non trovato");
+            } else if (gameResponse.status === 401) {
+              throw new Error("Richiesta non autorizzata");
+            } else {
+              throw new Error("Impossibile caricare il gioco, riprova più tardi");
+            }
+          }
+
+          const gameData = await gameResponse.json();
+
+          setFields({
+            name: gameData.name,
+            description: gameData.description,
+            price: gameData.price,
+            categoryId: gameData.category.id,
+          });
+
+          setActualImage(gameData.image);
+        } else {
+          setFields((actual) => ({ ...actual, categoryId: categoriesData[0].id }));
+        }
+      } catch (error) {
+        toast.error(error.message || "Errore durante il caricamento dei dati");
       }
-      
     }
 
-    fetchData()
+    fetchData();
   }, [updateId]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -70,19 +96,35 @@ export default function GameForm({updateId}) {
 
 
     try {
-      
+      const token = await getAccessTokenSilently()
       const response = await fetch(callURL, {
-       method,
-        body: formaData
+        method,
+        body: formaData,
+        headers: {
+          authorization: `Bearer ${token}`,
+        },
       });
+
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error("Gioco non trovato");
+        } else if (response.status === 401) {
+          throw new Error("Richiesta non autorizzata");
+        } else {
+          throw new Error("Operazione non riuscita, riprova più tardi");
+        }
+      }
 
       const data = await response.json();
 
-      if (response.ok) {
-        navigate(`/games/${data.id}`);
-      }
+      navigate(`/games/${data.id}`);
+      toast.success(
+        updateId
+          ? "Gioco aggiornato con successo"
+          : "Gioco salvato con successo"
+      );
     } catch (error) {
-      console.error("Errore salvataggio gioco:", error);
+      toast.error(error.message || "Errore durante il salvataggio del gioco");
     } finally {
       setIsSubmitting(false);
     }

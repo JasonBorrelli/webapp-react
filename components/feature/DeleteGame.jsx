@@ -2,10 +2,13 @@ import { Trash } from "lucide-react";
 import { backendAPI } from "../../libs/var.js";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import { useAuth0 } from "@auth0/auth0-react";
 
 
 export default function DeleteGame({ id }) {  
    const navigate = useNavigate()
+   const { getAccessTokenSilently } = useAuth0();
+
    async  function handleDelete(e) {
         e.preventDefault();
 
@@ -14,21 +17,32 @@ export default function DeleteGame({ id }) {
       console.log(hasAccepted)
       if(!hasAccepted) return
 
-      const response = await fetch(`${backendAPI}games/${id}`, 
-   {     
-    method: "DELETE",        
-   })
- if (!response.ok) {
-      return {
-        success: false,
-        message: "Errore durante l'eliminazione",
-      };
-    }
-      navigate ('/games')
-      toast.success('Gioco eliminato con successo')
+      try {
+        const token = await getAccessTokenSilently()
+        const response = await fetch(`${backendAPI}games/${id}`, 
+        {     
+          method: "DELETE",
+          headers: {
+            authorization: `Bearer ${token}`,        
+        }
+      })
 
+          if (!response.ok) {
+            if (response.status === 404) {
+              throw new Error('Gioco non trovato');      
+          } else if (response.status === 401) {
+              throw new Error('Richiesta non autorizzata'); 
+          } else {
+              throw new Error('Operazone non riuscita, riprova più tardi');      
+          }
+        }
+            navigate ('/games')
+            toast.success('Gioco eliminato con successo');
+          
+        } catch (error) { 
+            toast.error(error.message || 'Errore durante l\'eliminazione del gioco');
+      }
     }
-
 
 
 
